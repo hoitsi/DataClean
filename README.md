@@ -45,6 +45,32 @@ This project predicts survival on the Titanic using a Random Forest Classifier.
     jupyter notebook --generate-config
     ```
 
+    jupyter notebook --generate-config
+    ```
+
+## 4. How It Works (The Architecture)
+
+This project follows a standard Data Science workflow:
+
+### **1. The Data (`data/`)**
+- **Raw Data**: You start with `train.csv` (used to teach the model) and `test.csv` (data the model has never seen).
+- **Cleaned Data**: The notebook saves `cleaned_data.csv/json`. This is the data *after* we fill in missing values and convert text to numbers.
+- **Predictions**: The final output is `predictions.csv`, which is your answer key for the test set.
+
+### **2. The Logic (`src/preprocess.py`)**
+- Instead of writing complex cleaning code inside the notebook (which can get messy), we put it in a separate Python file.
+- The function `clean_titanic_data(df)`:
+  - Fills missing ages with the median age.
+  - Fills missing ports with the most common one.
+  - Converts 'male'/'female' to 0/1.
+  - Drops irrelevant columns like Name and Ticket.
+
+### **3. The Analysis (`notebooks/titanic_analysis.ipynb`)**
+- This is your "laboratory". It imports the cleaning logic, runs the training, and evaluates the results.
+- **Model**: We use a **Random Forest Classifier**. Think of it as a committee of decision trees that vote on whether a passenger survived.
+- **Training**: The model looks at patterns in `train.csv` (e.g., "Females in 1st class usually survived").
+- **Prediction**: It applies those patterns to `test.csv` to generate the final predictions.
+
 ## Project Structure
 
 - `notebooks/`: Contains the Jupyter notebook for analysis.
